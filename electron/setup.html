@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; script-src 'self';" />
+    <title>设置快速导出服务器</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body { min-height: 100%; margin: 0; }
+      body {
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        color: #24474f;
+        background:
+          radial-gradient(circle at 18% 18%, rgba(45, 146, 141, .17), transparent 34%),
+          linear-gradient(145deg, #edf4f1, #f9fbfa 55%, #eaf1f4);
+        font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
+      }
+      main {
+        width: min(520px, 100%);
+        padding: 34px;
+        border: 1px solid rgba(23, 62, 74, .13);
+        border-radius: 22px;
+        background: rgba(255, 255, 255, .97);
+        box-shadow: 0 24px 70px rgba(26, 54, 65, .16);
+      }
+      .mark {
+        display: grid;
+        place-items: center;
+        width: 52px;
+        height: 52px;
+        border-radius: 15px;
+        color: white;
+        background: #1b7470;
+        font-size: 25px;
+      }
+      h1 { margin: 18px 0 8px; font-size: 24px; }
+      p { margin: 0; color: #74898d; font-size: 14px; line-height: 1.7; }
+      form { display: grid; gap: 14px; margin-top: 26px; }
+      label { display: grid; gap: 7px; font-size: 13px; font-weight: 700; }
+      input {
+        width: 100%;
+        height: 46px;
+        padding: 0 13px;
+        border: 1px solid #c9d7d5;
+        border-radius: 10px;
+        color: #24474f;
+        font: inherit;
+      }
+      input:focus { border-color: #24827c; outline: 3px solid rgba(36, 130, 124, .13); }
+      small { color: #8b9a9c; font-weight: 400; }
+      button {
+        height: 45px;
+        border: 0;
+        border-radius: 10px;
+        color: white;
+        background: #1f7d77;
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      button:disabled { opacity: .6; cursor: wait; }
+      #message {
+        display: none;
+        padding: 10px 12px;
+        border-radius: 9px;
+        color: #a33d38;
+        background: #fff1f0;
+        font-size: 13px;
+      }
+      #message.visible { display: block; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="mark">✈</div>
+      <h1>连接快速导出服务器</h1>
+      <p>第一次打开只需设置一次。请向管理员获取服务器电脑的内网地址，浏览器和 DMG 会使用同一套共享数据与访问密码。</p>
+      <form id="setup-form">
+        <label>
+          服务器地址
+          <input id="server-url" inputmode="url" autocomplete="url" placeholder="例如：http://192.168.1.20:8081" required />
+          <small>必须包含 http:// 和端口 8081</small>
+        </label>
+        <div id="message" role="alert"></div>
+        <button id="connect-button" type="submit">保存并连接</button>
+      </form>
+    </main>
+    <script src="./setup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,95 @@
+{
+  "name": "quick-tour-proposal",
+  "version": "1.4.6",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "server": "node server/index.mjs",
+    "server:dev": "npm run build && node server/index.mjs",
+    "build": "tsc -b && vite build",
+    "desktop:run": "npm run build && electron .",
+    "desktop:pack": "bash scripts/package-macos-internal.sh",
+    "desktop:pack:official": "npm run build && electron-builder --mac dmg --universal",
+    "desktop:pack:arm64": "npm run build && electron-builder --mac dmg --arm64",
+    "desktop:pack:x64": "npm run build && electron-builder --mac dmg --x64",
+    "typecheck": "tsc -b",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.110.8",
+    "express": "5.1.0"
+  },
+  "devDependencies": {
+    "@electron/notarize": "^3.1.1",
+    "@types/node": "^26.1.1",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "5.0.4",
+    "@xmldom/xmldom": "^0.8.13",
+    "electron": "^37.10.3",
+    "electron-builder": "^26.15.3",
+    "jszip": "^3.10.1",
+    "lucide-react": "^0.468.0",
+    "pinyin-pro": "^3.28.2",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "typescript": "^5.7.2",
+    "vite": "6.4.2",
+    "vitest": "^2.1.8"
+  },
+  "build": {
+    "appId": "com.tripbook.quicktourproposal",
+    "productName": "Quick Tour Proposal",
+    "asar": true,
+    "npmRebuild": false,
+    "afterSign": "scripts/notarize.cjs",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.business",
+      "icon": "build/icon.icns",
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ]
+    },
+    "dmg": {
+      "title": "Quick Tour Proposal ${version}",
+      "backgroundColor": "#f4f7fb",
+      "iconSize": 104,
+      "contents": [
+        {
+          "x": 140,
+          "y": 220,
+          "type": "file"
+        },
+        {
+          "x": 410,
+          "y": 220,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    },
+    "artifactName": "Quick-Tour-Proposal-${version}-${arch}.${ext}"
+  }
+}
